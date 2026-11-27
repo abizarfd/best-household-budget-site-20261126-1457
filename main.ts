@@ -8,7 +8,7 @@
 //
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -35,8 +35,14 @@ function copyTree(name: string): void {
 }
 
 function handIn(): void {
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
   mkdirSync(OUTPUT_DIR, { recursive: true });
+  // Clear the previous run's files without removing OUTPUT_DIR itself:
+  // in the grader /output is a mounted volume, and removing the mount
+  // point fails with EBUSY (exit 1). The grader runs this program twice,
+  // so the second run must start from the same empty directory.
+  for (const entry of readdirSync(OUTPUT_DIR)) {
+    rmSync(join(OUTPUT_DIR, entry), { recursive: true, force: true });
+  }
   copyTree("app");
   copyTree("screenshots");
   const dossier = buildDossier(OUTPUT_DIR, DOSSIER_CAPS);
