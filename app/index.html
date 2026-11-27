@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marlowe Ledger — Household Budget, 47 Linden Lane</title>
+<meta name="description" content="The Marlowe family's household budget for November 2026: envelopes, bills, goals and every dollar, kept on one kitchen table at 47 Linden Lane.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand serif">The Marlowe Ledger <small>47 Linden Lane</small></div>
+    <div class="address">Maya &amp; Tom Marlowe · Lena (14) · Milo (9)</div>
+    <div class="month">November 2026 · 4 days left</div>
+  </div>
+</header>
+<nav class="main" aria-label="Sections">
+  <ul id="nav">
+    <li><a href="#/" data-route="">Dashboard</a></li>
+    <li><a href="#/transactions" data-route="transactions">Transactions</a></li>
+    <li><a href="#/budgets" data-route="budgets">Budgets</a></li>
+    <li><a href="#/goals" data-route="goals">Goals</a></li>
+    <li><a href="#/bills" data-route="bills">Bills</a></li>
+    <li><a href="#/reports" data-route="reports">Reports</a></li>
+  </ul>
+</nav>
+<main id="app" aria-live="polite"></main>
+<footer class="site">
+  <hr>
+  <p>The Marlowe Ledger is the Marlowe family's own budget book. Figures are for
+  November 2026 and update as transactions are added. Nothing leaves this browser:
+  your entries are stored on this device only. Made for the household at
+  47 Linden Lane — groceries, the porch roof, and Lena's braces.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
